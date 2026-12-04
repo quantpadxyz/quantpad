@@ -348,6 +348,69 @@ def fig_curve() -> str:
     return page(body, w, h)
 
 
+def fig_architecture() -> str:
+    w, h = 1280, 660
+    parts = [fig_head("architecture", "Hash-based keys at every door<span class='dot'>.</span>")]
+    svg = []
+
+    def box(x, y, bw, bh, title, lines, accent=BLUE, seeds=None, strong=False):
+        border = "#2C4448" if strong else "#1C2D31"
+        parts.append(f'<div style="position:absolute; left:{x}px; top:{y}px; width:{bw}px; height:{bh}px; background:{PANEL}; border:1px solid {border}; border-radius:10px;"></div>')
+        parts.append(f'<div style="position:absolute; left:{x + 16}px; top:{y + 15}px; width:8px; height:8px; background:{accent};"></div>')
+        parts.append(f'<div style="position:absolute; left:{x + 32}px; top:{y + 10}px; font: 600 15px Geist; letter-spacing:-.01em;">{title}</div>')
+        if seeds:
+            parts.append(f'<div class="mono" style="position:absolute; left:{x + 16}px; top:{y + 34}px; font-size:10px; letter-spacing:.06em; text-transform:none; color:{TEXT3};">{seeds}</div>')
+        off = 52 if seeds else 36
+        parts.append(f'<div style="position:absolute; left:{x + 16}px; top:{y + off}px; font: 400 12px/1.55 \'Geist Mono\'; color:{TEXT2};">{"<br>".join(lines)}</div>')
+
+    def link(x1, y1, x2, y2, label=None, lx=None, ly=None):
+        svg.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="#2A4246" stroke-dasharray="2 6" stroke-width="2"/>')
+        svg.append(f'<rect x="{x2 - 4}" y="{y2 - 4}" width="8" height="8" fill="{VOLT}"/>')
+        if label:
+            parts.append(f'<div class="mono" style="position:absolute; left:{lx}px; top:{ly}px; font-size:10px; letter-spacing:.1em; color:{TEXT3};">{label}</div>')
+
+    # the creator's side
+    ax, aw = 56, 270
+    box(ax, 160, aw, 66, "24-word phrase", ["BIP-39 → HKDF · never a wallet"], MINT)
+    box(ax, 258, aw, 96, "Master key", ["SLH-DSA-SHA2-128s · FIPS 205", "7,856 B · stateless", "register · rotate · launch"], CYAN)
+    box(ax, 386, aw, 96, "PQX tree", ["WOTS+ under XMSS · 1,024 leaves", "720 B · one-time", "vault payouts · admin"], BLUE)
+    box(ax, 514, aw, 82, "Any wallet", ["pays for transactions", "holds no authority"], TEXT3)
+    svg.append(f'<line x1="{ax + 60}" y1="226" x2="{ax + 60}" y2="258" stroke="#2A4246" stroke-dasharray="2 5" stroke-width="2"/>')
+    svg.append(f'<line x1="{ax + 120}" y1="226" x2="{ax + 120}" y2="386" stroke="#2A4246" stroke-dasharray="2 5" stroke-width="2"/>')
+
+    # the program
+    px, py, pw, ph = 392, 160, 500, 436
+    parts.append(f'<div style="position:absolute; left:{px}px; top:{py}px; width:{pw}px; height:{ph}px; border:1px dashed #2C4448; border-radius:14px;"></div>')
+    parts.append(f'<div class="mono" style="position:absolute; left:{px + 18}px; top:{py + 14}px; color:{MINT};">quantpad program · 15 instructions</div>')
+    cw, chh, gx, gy = 222, 80, 20, 16
+    cells = [
+        ("Identity", 'PDA ["id", slh_pk]', ["keys · leaf counter"], CYAN),
+        ("Vault", 'PDA ["vault", identity]', ["dev buy · creator fees"], BLUE),
+        ("Stage → Seal", 'PDA ["stage", owner, key]', ["7,856 B verified in 8 steps"], MINT),
+        ("Curve", 'PDA ["curve", mint]', ["reserves · SOL · statement"], CYAN),
+        ("Config", 'PDA ["config"]', ["params · admin identity"], BLUE),
+        ("Fees · Migrator", 'PDA ["fees"] · ["migrator"]', ["fees · pool creator"], TEXT3),
+    ]
+    for i, (t, seeds, lines, acc) in enumerate(cells):
+        r, c = divmod(i, 2)
+        box(px + 18 + c * (cw + gx), py + 48 + r * (chh + gy + 32), cw, chh + 32, t, lines, acc, seeds)
+
+    # the outside world
+    cx, cww = 954, 270
+    box(cx, 160, cww, 110, "Token-2022 mint", ["…Qday address", "pq_scheme · pq_root · pq_seal", "authorities: none"], MINT)
+    box(cx, 302, cww, 110, "Raydium CPMM", ["pool at the curve's last price", "fresh address · LP burned", "anyone can migrate"], CYAN)
+    box(cx, 444, cww, 82, "SPL Token · ATA", ["vault and curve token accounts"], BLUE)
+
+    link(ax + aw, 306, px, 306, "signs", ax + aw + 10, 288)
+    link(ax + aw, 434, px, 434, "signs", ax + aw + 10, 416)
+    link(ax + aw, 555, px, 555, "pays", ax + aw + 10, 537)
+    link(px + pw, 214, cx, 214, "creates", px + pw + 8, 196)
+    link(px + pw, 356, cx, 356, "migrates", px + pw + 8, 338)
+    link(px + pw, 484, cx, 484, "moves", px + pw + 8, 466)
+    body = '<div class="glow"></div><div class="grid"></div>' + f'<svg style="position:absolute; inset:0" width="{w}" height="{h}">{"".join(svg)}</svg>' + "".join(parts)
+    return page(body, w, h)
+
+
 def main():
     sig = signature()
     (HERE / "logo.svg").write_text(mark_svg(256))
@@ -360,6 +423,7 @@ def main():
         "verify.png": (fig_verify(), 2),
         "bytes.png": (fig_bytes(sig), 2),
         "curve.png": (fig_curve(), 2),
+        "architecture.png": (fig_architecture(), 2),
     }
     from playwright.sync_api import sync_playwright
     tmp = HERE / ".render.html"
