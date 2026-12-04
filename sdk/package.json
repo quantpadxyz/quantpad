@@ -1,0 +1,55 @@
+{
+  "name": "@quantpad/sdk",
+  "version": "0.1.0",
+  "description": "TypeScript SDK and CLI for quantpad, the post-quantum launchpad on Solana: SLH-DSA (FIPS 205) master keys, PQX one-time keys, bonding curves, Raydium CPMM migration",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://quantpad.xyz",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/quantpadxyz/quantpad.git",
+    "directory": "sdk"
+  },
+  "keywords": [
+    "solana",
+    "post-quantum",
+    "slh-dsa",
+    "fips-205",
+    "launchpad",
+    "bonding-curve",
+    "raydium"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "quantpad": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "fixtures": "npm run build && node scripts/fixtures.mjs"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.0.0",
+    "@noble/post-quantum": "^0.7.1",
+    "@scure/bip39": "^2.0.0",
+    "@solana/web3.js": "^1.99.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3"
+  }
+}
