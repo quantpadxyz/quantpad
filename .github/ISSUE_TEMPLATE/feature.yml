@@ -1,0 +1,15 @@
+name: Idea
+description: A change to the program, the SDK or the docs
+labels: [idea]
+body:
+  - type: textarea
+    id: why
+    attributes:
+      label: The problem it solves
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: The change you have in mind
+      description: If it touches a layout or a signed statement, say so.

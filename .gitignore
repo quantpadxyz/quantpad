@@ -1,0 +1,11 @@
+/target
+**/node_modules
+sdk/dist
+deploy/
+*.so
+.env
+.env.*
+!.env.example
+.DS_Store
+assets/.banner.html
+__pycache__/
