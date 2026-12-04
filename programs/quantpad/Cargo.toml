@@ -1,0 +1,48 @@
+[package]
+name = "quantpad"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "A post-quantum launchpad on Solana: coins attested with FIPS 205 SLH-DSA, verified on-chain; vaults that open with hash-based signatures only"
+repository = "https://github.com/quantpadxyz/quantpad"
+readme = "../../README.md"
+keywords = ["solana", "post-quantum", "slh-dsa", "launchpad", "bonding-curve"]
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+default = []
+no-entrypoint = []
+# a devnet build signs and verifies under its own domains: nothing signed for devnet is valid on mainnet
+devnet = []
+
+[dependencies]
+solana-account-info = "3.1"
+solana-cpi = "3.1"
+solana-instruction = ">=3.4, <3.5"
+solana-msg = "3"
+solana-program-entrypoint = "3.1"
+solana-program-error = "3"
+solana-pubkey = ">=4.2, <4.3"
+solana-sysvar = ">=4.0, <4.2"
+solana-sha256-hasher = "3.1"
+
+# off-chain (native tests): PDAs need the curve check, hashing needs a SHA-256 implementation
+[target.'cfg(not(target_os = "solana"))'.dependencies]
+solana-pubkey = { version = ">=4.2, <4.3", features = ["curve25519"] }
+solana-sha256-hasher = { version = "3.1", features = ["sha2"] }
+
+[dev-dependencies]
+solana-program-test = { version = "=4.2.2", features = ["agave-unstable-api"] }
+solana-account = ">=4.3.1, <4.4"
+solana-keypair = "3"
+solana-signer = "3"
+solana-transaction = ">=4.1.4, <4.2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+serde_json = "1"
+hex = "0.4"
+
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))', 'cfg(feature, values("custom-heap", "custom-panic"))'] }
