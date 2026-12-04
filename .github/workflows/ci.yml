@@ -9,7 +9,7 @@ jobs:
     name: program · native tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy, rustfmt
@@ -23,7 +23,7 @@ jobs:
     name: program · SBF build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - name: Install the Solana toolchain
         run: |
@@ -32,7 +32,7 @@ jobs:
       - run: cargo build-sbf --manifest-path programs/quantpad/Cargo.toml
       - run: cargo build-sbf --manifest-path programs/quantpad/Cargo.toml --features devnet --sbf-out-dir target/deploy-devnet
       - run: sha256sum target/deploy/quantpad.so
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: quantpad-so
           path: target/deploy/quantpad.so
@@ -44,8 +44,8 @@ jobs:
       run:
         working-directory: sdk
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -57,8 +57,8 @@ jobs:
     name: python verifier
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: python3 tools/verify_coin.py --snapshot programs/quantpad/tests/fixtures/snapshot.json
