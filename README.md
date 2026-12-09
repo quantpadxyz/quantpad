@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/banner.png" alt="quantpad — Launch after the curve. A post-quantum launchpad on Solana." width="100%"></p>
+<p align="center"><img src="assets/banner.png" alt="quantpad — Q-Day proof. A post-quantum launchpad on Solana." width="100%"></p>
 
 <h3 align="center">The post-quantum launchpad for Solana.</h3>
 
@@ -8,13 +8,18 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/quantpadxyz/quantpad/actions/workflows/ci.yml"><img alt="ci" src="https://img.shields.io/github/actions/workflow/status/quantpadxyz/quantpad/ci.yml?branch=main&style=flat-square&label=ci&labelColor=05090B&color=8EF0CF"></a>
-  <img alt="FIPS 205" src="https://img.shields.io/badge/FIPS_205-SLH--DSA--SHA2--128s-5DC6E6?style=flat-square&labelColor=05090B">
-  <img alt="Solana" src="https://img.shields.io/badge/solana-native_program-3F63F2?style=flat-square&labelColor=05090B">
-  <img alt="Token-2022" src="https://img.shields.io/badge/token--2022-metadata_in_mint-2747E0?style=flat-square&labelColor=05090B">
-  <img alt="Raydium" src="https://img.shields.io/badge/graduates_to-Raydium_CPMM-4338CA?style=flat-square&labelColor=05090B">
-  <a href="https://x.com/quantpadxyz"><img alt="X @quantpadxyz" src="https://img.shields.io/badge/@quantpadxyz-follow-ECF3F1?style=flat-square&logo=x&logoColor=ECF3F1&labelColor=05090B"></a>
-  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-9FB2AE?style=flat-square&labelColor=05090B"></a>
+  <a href="https://quantpad.xyz/rewards"><img alt="Season 0: farm points" src="https://img.shields.io/badge/season_0-farm_points_%E2%86%92-8EF0CF?style=for-the-badge&labelColor=000000"></a>
+  <a href="https://quantpad.xyz/launch"><img alt="Launch early: reserve a slot" src="https://img.shields.io/badge/launch_early-reserve_a_slot_%E2%86%92-EDEDED?style=for-the-badge&labelColor=000000"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/quantpadxyz/quantpad/actions/workflows/ci.yml"><img alt="ci" src="https://img.shields.io/github/actions/workflow/status/quantpadxyz/quantpad/ci.yml?branch=main&style=flat-square&label=ci&labelColor=000000&color=8EF0CF"></a>
+  <img alt="FIPS 205" src="https://img.shields.io/badge/FIPS_205-SLH--DSA--SHA2--128s-EDEDED?style=flat-square&labelColor=000000">
+  <img alt="Solana" src="https://img.shields.io/badge/solana-native_program-EDEDED?style=flat-square&labelColor=000000">
+  <img alt="Token-2022" src="https://img.shields.io/badge/token--2022-metadata_in_mint-EDEDED?style=flat-square&labelColor=000000">
+  <img alt="Raydium" src="https://img.shields.io/badge/graduates_to-Raydium_CPMM-EDEDED?style=flat-square&labelColor=000000">
+  <a href="https://x.com/quantpadxyz"><img alt="X @quantpadxyz" src="https://img.shields.io/badge/@quantpadxyz-follow-EDEDED?style=flat-square&logo=x&logoColor=EDEDED&labelColor=000000"></a>
+  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-8A8A8A?style=flat-square&labelColor=000000"></a>
 </p>
 
 <p align="center">
@@ -46,7 +51,7 @@ On Solana, **an address is a public key**. Every wallet, every creator and every
 
 Hash-based signatures don't have that weakness. Their security reduces to the hash function itself: here SHA-256, against which a quantum computer gains only Grover's square-root speedup, which the parameters already account for. NIST standardized the scheme as **SLH-DSA in FIPS 205** in August 2024.
 
-**quantpad moves a launchpad's authority off the curve.** Launching a coin, rotating keys, paying out of a creator's vault and administering the launchpad all require hash-based signatures, which the program checks on-chain. A wallet only pays the fees. The line on the banner, *launch after the curve*, means both things: after the elliptic curve, and after the bonding curve.
+**quantpad moves a launchpad's authority off the curve.** Launching a coin, rotating keys, paying out of a creator's vault and administering the launchpad all require hash-based signatures, which the program checks on-chain. A wallet only pays the fees. The line on the banner, *Q-Day proof*, is the point: Q-Day is the day a quantum computer forges elliptic-curve signatures, and nothing that gates a quantpad coin uses one.
 
 ## What you get
 

@@ -28,7 +28,7 @@ A wallet's Ed25519 signature next to this coin's SLH-DSA signature, to scale, on
 
 ### Visual language
 
-The repository sets it: near-black teal with faint vertical rules, a mint → cyan → electric-blue gradient spent on one word or one bar at a time, and stair-step pixel blocks. Those blocks are the curve, and the eight verification steps. Type: Geist, Geist Mono for numbers and labels, Geist Pixel for accents. Tokens are at the top of `assets/render.py`.
+The repository sets it: black, white and one signal colour (#8EF0CF), no gradients and no boxes. Headlines are dot matrix sampled from Geist; numbers use the 5×7 dot-matrix font in `assets/pixfont.py`; labels are Geist Mono. The double-slit field (waves, a barrier with two slits, single hits building the fringes) is the brand's moving picture. Tokens are at the top of `assets/render.py`.
 
 ### Ground rules
 

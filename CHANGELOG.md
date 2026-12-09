@@ -11,4 +11,4 @@ The first version of the launchpad, with its own bonding curve and migration to 
 - **Migration** to Raydium CPMM: permissionless, at the curve's last price, at a fresh pool address, with every LP token burned.
 - **Vaults** that pay out only with PQX signatures. The admin acts with PQX signatures too.
 - **SDK and CLI** in TypeScript, an independent Python verifier, and a program-test suite that replays an 82-transaction lifetime built by the SDK.
-- **Design**: banner, social preview, avatar and figures in one visual language (Geist, pixel steps, gradient bars), all drawn from real data by `assets/render.py`. One-command publishing with `scripts/publish.sh`.
+- **Design**: banner, social preview, avatar and figures in one visual language (black, white, one signal colour; dot-matrix headlines and numbers; the double-slit field), all drawn from real data by `assets/render.py`. One-command publishing with `scripts/publish.sh`.
